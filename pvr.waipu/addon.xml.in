@@ -14,7 +14,7 @@
     library_@PLATFORM@="@LIBRARY_FILENAME@"/>
   <extension point="xbmc.addon.metadata">
     <platform>@PLATFORM@</platform>
-    <license>GNU General Public License. Version 2, June 1991</license>
+    <license>GPL-2.0-or-later</license>
     <forum></forum>
     <website>https://www.waipu.tv/</website>
     <email></email>
