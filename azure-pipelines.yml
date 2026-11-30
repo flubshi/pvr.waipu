@@ -6,7 +6,7 @@ trigger:
     include:
     - Nexus
     - Omega
-    - Piers
+    - Q
     - releases/*
   paths:
     include:
