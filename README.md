@@ -25,7 +25,7 @@ For any support regarding this plugin, please create a github issue.
 
 ### Linux
 
-1. `git clone --branch master https://github.com/xbmc/xbmc.git`
+1. `git clone --branch Piers https://github.com/xbmc/xbmc.git`
 2. `git clone --branch Piers https://github.com/flubshi/pvr.waipu.git`
 3. Build Kodi first
 4. `cd pvr.waipu && mkdir build && cd build`
