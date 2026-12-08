@@ -234,6 +234,7 @@ private:
   {
     std::string plot;
     int year = 0;
+    time_t stopTime = 0;
   };
 
   bool RefreshRecordings(bool force, bool notifyKodi);

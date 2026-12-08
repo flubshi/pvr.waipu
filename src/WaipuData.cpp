@@ -1998,10 +1998,17 @@ kodi::addon::PVRRecording WaipuData::ParseRecordingEntry(const nlohmann::json& r
     tag.SetLastPlayedPosition(position);
   }
 
+  // recordingStartTime is about 5 minutes before the stream begins, which starts shortly before
+  // the broadcast; show the broadcast start like the waipu apps do
+  time_t recordingStartTime = 0;
   if (recordingEntry.contains("recordingStartTime") &&
-      !recordingEntry["recordingStartTime"].is_null())
-    tag.SetRecordingTime(
-        Utils::StringToTime(recordingEntry["recordingStartTime"].get<std::string>()));
+      recordingEntry["recordingStartTime"].is_string())
+    recordingStartTime =
+        Utils::StringToTime(recordingEntry["recordingStartTime"].get<std::string>());
+  if (recordingEntry.contains("epgStartTime") && recordingEntry["epgStartTime"].is_string())
+    tag.SetRecordingTime(Utils::StringToTime(recordingEntry["epgStartTime"].get<std::string>()));
+  else if (recordingStartTime > 0)
+    tag.SetRecordingTime(recordingStartTime);
 
   if (recordingEntry.contains("genreDisplayName") && !recordingEntry["genreDisplayName"].is_null())
   {
@@ -2065,6 +2072,8 @@ kodi::addon::PVRRecording WaipuData::ParseRecordingEntry(const nlohmann::json& r
       {
         const nlohmann::json doc = nlohmann::json::parse(json);
         RecordingDetails parsed;
+        if (doc.contains("stopTime") && doc["stopTime"].is_string())
+          parsed.stopTime = Utils::StringToTime(doc["stopTime"].get<std::string>());
         if (doc.contains("programDetails"))
         {
           const auto& programDetails = doc["programDetails"];
@@ -2098,6 +2107,14 @@ kodi::addon::PVRRecording WaipuData::ParseRecordingEntry(const nlohmann::json& r
       }
       if (details->second.year > 0)
         tag.SetYear(details->second.year);
+
+      // durationSeconds is the net length of the broadcast, the stream runs from 5 minutes after
+      // recordingStartTime to stopTime (lead-out included); matches the stream unless waipu
+      // started recording late
+      constexpr time_t STREAM_START_OFFSET_SECONDS = 5 * 60;
+      const time_t streamStart = recordingStartTime + STREAM_START_OFFSET_SECONDS;
+      if (recordingStartTime > 0 && details->second.stopTime > streamStart)
+        tag.SetDuration(static_cast<int>(details->second.stopTime - streamStart));
     }
   }
   return tag;
