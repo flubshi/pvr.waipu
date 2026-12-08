@@ -1996,8 +1996,12 @@ kodi::addon::PVRRecording WaipuData::ParseRecordingEntry(const nlohmann::json& r
     tag.SetLastPlayedPosition(position);
   }
 
-  if (recordingEntry.contains("recordingStartTime") &&
-      !recordingEntry["recordingStartTime"].is_null())
+  // recordingStartTime includes a lead-in that is not part of the stream; show the broadcast start
+  // like the waipu apps do
+  if (recordingEntry.contains("epgStartTime") && recordingEntry["epgStartTime"].is_string())
+    tag.SetRecordingTime(Utils::StringToTime(recordingEntry["epgStartTime"].get<std::string>()));
+  else if (recordingEntry.contains("recordingStartTime") &&
+           recordingEntry["recordingStartTime"].is_string())
     tag.SetRecordingTime(
         Utils::StringToTime(recordingEntry["recordingStartTime"].get<std::string>()));
 
@@ -2088,6 +2092,14 @@ kodi::addon::PVRRecording WaipuData::ParseRecordingEntry(const nlohmann::json& r
             tag.SetYear(Utils::StringToInt(year, 1970));
           }
         }
+      }
+
+      // durationSeconds is the net length of the broadcast, the stream ends at stopTime
+      if (doc.contains("stopTime") && doc["stopTime"].is_string())
+      {
+        const time_t stopTime = Utils::StringToTime(doc["stopTime"].get<std::string>());
+        if (tag.GetRecordingTime() > 0 && stopTime > tag.GetRecordingTime())
+          tag.SetDuration(static_cast<int>(stopTime - tag.GetRecordingTime()));
       }
     }
     catch (const nlohmann::json::parse_error&)
