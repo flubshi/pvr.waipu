@@ -21,6 +21,7 @@ public:
   static int GetIDDirty(std::string str);
   static int Hash(const std::string& str);
   static int StringToInt(std::string str, int defaultValue);
+  static unsigned int StringToUInt(const std::string& str, unsigned int defaultValue);
   static std::string Replace(std::string str, const std::string& from, const std::string& to);
   static std::string CreateUUID();
   static bool FileDownload(std::string url, std::string targetFile);
