@@ -13,6 +13,7 @@
 #include <iomanip>
 #include <iostream>
 #include <iterator>
+#include <limits>
 #include <sstream>
 
 std::string Utils::GetFilePath(std::string strPath, bool bUserPath)
@@ -131,6 +132,24 @@ int Utils::StringToInt(std::string str, int defaultValue)
   {
     return defaultValue;
   }
+}
+
+unsigned int Utils::StringToUInt(const std::string& str, unsigned int defaultValue)
+{
+  // stoull wraps negative input, so reject it explicitly
+  if (str.find('-') != std::string::npos)
+    return defaultValue;
+
+  try
+  {
+    const unsigned long long value = std::stoull(str);
+    if (value <= std::numeric_limits<unsigned int>::max())
+      return static_cast<unsigned int>(value);
+  }
+  catch (const std::exception&)
+  {
+  }
+  return defaultValue;
 }
 
 std::string Utils::Replace(std::string str, const std::string& from, const std::string& to)

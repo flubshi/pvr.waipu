@@ -2500,10 +2500,9 @@ PVR_ERROR WaipuData::GetTimers(kodi::addon::PVRTimersResultSet& results)
 
     tag.SetTimerType(1);
 
-    // set recording id
+    // set recording id; ids exceed INT_MAX, Kodi's client index is unsigned int
     std::string rec_id = timer["id"].get<std::string>();
-    tag.SetClientIndex(Utils::StringToInt(rec_id, 0));
-    tag.SetEPGUid(Utils::StringToInt(rec_id, 0));
+    tag.SetClientIndex(Utils::StringToUInt(rec_id, PVR_TIMER_NO_CLIENT_INDEX));
 
     // get recording time
     time_t epgStartTime = 0;
@@ -2556,7 +2555,7 @@ PVR_ERROR WaipuData::DeleteTimer(const kodi::addon::PVRTimer& timer, bool forceD
   if (timer.GetTimerType() == 1)
   {
     // single tag
-    int timer_id = timer.GetClientIndex();
+    const unsigned int timer_id = timer.GetClientIndex();
     std::string request_data = "{\"ids\":[\"" + std::to_string(timer_id) + "\"]}";
     kodi::Log(ADDON_LOG_DEBUG, "[delete single timer] req: %s;", request_data.c_str());
     std::string deleted =
@@ -2571,11 +2570,11 @@ PVR_ERROR WaipuData::DeleteTimer(const kodi::addon::PVRTimer& timer, bool forceD
   else
   {
     // delete record series
-    int groupID = timer.GetClientIndex();
+    const unsigned int groupID = timer.GetClientIndex();
     std::string request_data = "{\"serialRecordings\":[{\"id\":" + std::to_string(groupID) +
                                ",\"deleteFutureRecordings\":true,\"deleteFinishedRecordings\":"
                                "false,\"deleteRunningRecordings\":false}]}";
-    kodi::Log(ADDON_LOG_DEBUG, "[delete multi timer] req (group: %i): %s;", groupID,
+    kodi::Log(ADDON_LOG_DEBUG, "[delete multi timer] req (group: %u): %s;", groupID,
               request_data.c_str());
     std::string deleted =
         HttpPost("https://recording-scheduler.waipu.tv/api/delete-requests", request_data,
