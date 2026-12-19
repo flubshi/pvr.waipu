@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: translations@kodi.tv\n"
-"PO-Revision-Date: 2026-11-10 08:19+0000\n"
+"PO-Revision-Date: 2026-12-19 11:52+0000\n"
 "Last-Translator: Alfonso Cachero <alfonso.cachero@gmail.com>\n"
 "Language-Team: Spanish (Spain) <https://kodi.weblate.cloud/projects/kodi-add-ons-pvr-clients/pvr-waipu/es_es/>\n"
 "Language: es_es\n"
@@ -13,7 +13,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.11.1\n"
+"X-Generator: Weblate 2026.12.2\n"
 
 msgctxt "Addon Summary"
 msgid "waipu.tv PVR Client"
@@ -49,7 +49,7 @@ msgstr "Información de InputStream Helper"
 
 msgctxt "#30007"
 msgid "(Re)install Widevine CDM library..."
-msgstr "(Re)instalar libreria Widevine CDM..."
+msgstr "(Re)instalar biblioteca Widevine CDM..."
 
 msgctxt "#30008"
 msgid "Provider"
@@ -61,7 +61,7 @@ msgstr "Waipu.tv (Credenciales)"
 
 msgctxt "#30011"
 msgid "Streaming Protocol"
-msgstr "Protocolo de transmisión"
+msgstr "Protocolo de Transmisión"
 
 msgctxt "#30012"
 msgid "Video Resolution"
@@ -109,7 +109,7 @@ msgstr "AAC-LC: 128kBit, 48kHz"
 
 msgctxt "#30030"
 msgid "Error: Login not possible. Check credentials!"
-msgstr "Error: No es posible iniciar sesión. ¡Comprueba tus credenciales!"
+msgstr "Error: no es posible iniciar sesión. ¡Comprobar las credenciales!"
 
 msgctxt "#30031"
 msgid "No network connection"
@@ -133,7 +133,7 @@ msgstr "Miscelánea"
 
 msgctxt "#30036"
 msgid "Device ID"
-msgstr "Identificador de dispositivo"
+msgstr "Identificador de Dispositivo"
 
 msgctxt "#30037"
 msgid "Reset Login"
@@ -161,7 +161,7 @@ msgstr "Imágenes de vista previa de EPG"
 
 msgctxt "#30043"
 msgid "Import Channels"
-msgstr "Importar canales"
+msgstr "Importar Canales"
 
 msgctxt "#30044"
 msgid "All visible"
@@ -177,7 +177,7 @@ msgstr "Favoritos"
 
 msgctxt "#30047"
 msgid "Live TV"
-msgstr "TV en directo"
+msgstr "TV en Directo"
 
 msgctxt "#30048"
 msgid "HLS: Use inputstream.ffmpegdirect"
@@ -213,11 +213,11 @@ msgstr "Error inputstream"
 
 msgctxt "#30501"
 msgid "The %s addon is not installed."
-msgstr "El add-on %s no está instalado."
+msgstr "El Addon %s no está instalado."
 
 msgctxt "#30502"
 msgid "The %s addon is not enabled."
-msgstr "El add-on %s no está activado."
+msgstr "El Addon %s no está activado."
 
 msgctxt "#30056"
 msgid "None"
@@ -233,7 +233,7 @@ msgstr "Crear Grabación"
 
 msgctxt "#30059"
 msgid "This recording is a TV series. Do you want to record all episodes?"
-msgstr "Esta grabación es de una Serie de TV. ¿Quieres grabar todos los episodios?"
+msgstr "Esta grabación es de una Serie de TV. ¿Grabar todos los episodios?"
 
 msgctxt "#30060"
 msgid "Only this episode"
