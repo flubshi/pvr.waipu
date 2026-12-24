@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <addon
   id="pvr.waipu"
-  version="22.11.0"
+  version="22.11.1"
   name="waipu.tv PVR Client"
   provider-name="flubshi">
   <requires>@ADDON_DEPENDS@
@@ -26,10 +26,8 @@
       <screenshot>resources/screenshots/screenshot-02.jpg</screenshot>
     </assets>
     <news>
-v22.11.0
-- Recordings: detect changes by fingerprint instead of count (thanks @quthla)
-- Timers: support recording ids above INT_MAX
-- Update translation files from Weblate
+v22.11.1
+- Recordings: show the broadcast start and the stream length
 </news>
     <summary lang="bs_BA">waipu.tv PVR klijent</summary>
     <summary lang="ca_ES">Client PVR de waipu.tv</summary>
